@@ -12,11 +12,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://kulhadgames.com"
 NAV = [("/", "Home"), ("/gaon-ki-daud/", "Gaon Ki Daud"), ("/support/", "Support"), ("/privacy/", "Privacy")]
 FOOT = [("/gaon-ki-daud/", "Gaon Ki Daud"), ("/support/", "Support"), ("/privacy/", "Privacy policy"),
-        ("/terms/", "Terms of use"), ("/delete-account/", "Delete your data")]
+        ("/terms/", "Terms of use"), ("/delete-data/", "Delete your data")]
 # (src fragment, output path, url path)
 PAGES = [("home", "index.html", "/"), ("gaon-ki-daud", "gaon-ki-daud/index.html", "/gaon-ki-daud/"),
          ("privacy", "privacy/index.html", "/privacy/"), ("terms", "terms/index.html", "/terms/"),
          ("support", "support/index.html", "/support/"), ("delete-account", "delete-account/index.html", "/delete-account/"),
+         ("delete-data", "delete-data/index.html", "/delete-data/"),
          ("404", "404.html", None)]
 
 CUP = ('<svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18l-2.4 17.2a2 2 0 0 1-2 1.8h-9.2a2 2 0 0 1-2-1.8z" '
