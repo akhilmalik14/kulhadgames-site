@@ -67,8 +67,12 @@ main { padding: 28px 0 48px; }
 .btn:hover { transform: translateY(1px); box-shadow: 2px 3px 0 var(--ink); }
 .btn.alt { background: var(--whitewash); }
 
-.badges { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 8px; }
-.badge { display: flex; align-items: center; gap: 10px; background: #111; color: #fff; border-radius: 10px; padding: 8px 16px 8px 12px; min-width: 190px; border: 1px solid #555; opacity: .9; }
+/* --store-h = the "coming soon" button's natural height; the gap = Apple's clear space (a quarter of the badge's height). */
+.badges { --store-h: calc(2.564rem + 18px); display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--store-h) / 4); margin: 18px 0 8px; }
+.badge { display: flex; align-items: center; gap: 10px; background: #111; color: #fff; border-radius: 10px; padding: 8px 16px 8px 12px; min-width: 190px; border: 1px solid #555; opacity: .9; box-sizing: border-box; height: var(--store-h); }
+/* Apple's official badge artwork, unmodified: only its size is set here (same height as the other store button). */
+.store { display: block; line-height: 0; }
+.store img { display: block; height: var(--store-h); width: auto; }
 .badge svg { width: 26px; height: 26px; flex: none; fill: #fff; }
 .badge small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--turmeric); line-height: 1.2; }
 .badge b { font-family: "Baloo 2", sans-serif; font-size: 1.1rem; line-height: 1.2; }

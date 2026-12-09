@@ -4,6 +4,7 @@
 A fragment starts with two comment lines:
     <!-- title: Privacy policy -->
     <!-- description: How Gaon Ki Daud handles your data. -->
+Optional: `<!-- lang: hi -->`, and `<!-- head: <meta ...> -->` lines for tags only that page's <head> needs.
 Run `python3 build.py` after editing anything in src/, then commit the generated files (GitHub Pages serves them as they are).
 """
 import html, os, re
@@ -25,7 +26,7 @@ CUP = ('<svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18
        '<path d="M13 3c-1.5 2 1.5 3 0 5M19 3c-1.5 2 1.5 3 0 5" stroke="#F5F0E6" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>')
 
 
-def layout(title, desc, body, url, lang):
+def layout(title, desc, body, url, lang, head=""):
     full = "Kulhad Games" if url == "/" else f"{title} · Kulhad Games"
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if h == url else ""}>{t}</a>' for h, t in NAV)
@@ -47,7 +48,7 @@ def layout(title, desc, body, url, lang):
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-</head>
+{head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
@@ -76,10 +77,11 @@ def main():
         title = re.search(r"<!-- title: (.*?) -->", text).group(1)
         desc = re.search(r"<!-- description: (.*?) -->", text).group(1)
         lang_m = re.search(r"<!-- lang: (.*?) -->", text)
-        body = re.sub(r"<!-- (title|description|lang): .*? -->\n?", "", text)
+        head = "".join(h + "\n" for h in re.findall(r"<!-- head: (.*?) -->", text))
+        body = re.sub(r"<!-- (title|description|lang|head): .*? -->\n?", "", text)
         path = os.path.join(ROOT, out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, "w", encoding="utf-8").write(layout(title, desc, body, url, lang_m.group(1) if lang_m else "en"))
+        open(path, "w", encoding="utf-8").write(layout(title, desc, body, url, lang_m.group(1) if lang_m else "en", head))
         print("wrote", out)
     urls = "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for _, _, u in PAGES if u)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
