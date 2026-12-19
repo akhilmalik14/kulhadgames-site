@@ -38,7 +38,7 @@ GAME = {"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplicat
         "description": "A village endless runner: run, collect and rebuild Sonpur. Free on Android and iPhone.",
         "image": SITE + "/assets/img/feature.jpg", "author": STUDIO, "publisher": STUDIO,
         "operatingSystem": "Android, iOS", "applicationCategory": "GameApplication", "genre": "Endless runner",
-        "inLanguage": ["hi", "en"], "datePublished": "2026-12-14",
+        "inLanguage": ["hi", "en"], "datePublished": "2026-12-01",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
         "installUrl": [PLAY, APPLE], "downloadUrl": [PLAY, APPLE]}
 GAME_PAGES = ("/", "/gaon-ki-daud/")
