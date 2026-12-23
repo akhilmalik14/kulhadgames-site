@@ -53,6 +53,7 @@
 <ul>
   <li><b>Statistics wait for the age question.</b> In version 1.2.1 and older, Google's and Unity's own services (statistics, crash reports and technical data such as the phone model and an installation ID) start as soon as the game opens, before the age question. Unity's part of this does not follow the <b>Share usage data</b> switch in those versions. From 1.2.2 Unity's part is switched off.</li>
   <li><b>No data under 13 or with the age skipped.</b> For these players version 1.2.2 starts neither Google Firebase nor the ad services nor Meta, and deletes events that were waiting on the phone. Only our settings file (section 11) and the phone's own store are contacted.</li>
+  <li><b>European Union / EEA, United Kingdom and Switzerland (from version 1.2.2).</b> Here nothing is collected under 18 or with the age skipped. If you are 18 or over, the game asks right after the age question: "May we collect game statistics?" Only if you tap <b>Yes, allow</b> does it send statistics and crash reports to Google Firebase (section 1); the legal basis is your consent. The game works fully either way. You can change your answer at any time in <b>Settings → Access → Share usage data</b>; switching it off stops the collection at once and deletes the Firebase IDs on the phone. There are no ads and no Meta SDK in this region, and no tracking request on iPhone. To know the region the game uses only settings already on your phone (store country, region, time zone); it doesn't look up your location and sends nothing for this. Your answer, its date and the version of the question are kept only in the game's settings on your phone.</li>
   <li><b>If you update from an older version.</b> Version 1.2.1 and older only knew "under 18" and "18 and over", and saved a skipped question as "under 18". Because we can't tell these apart, 1.2.2 treats all of them as "age not given": it stops collecting and deletes Firebase's installation ID, its analytics ID and unsent crash reports, as far as Google's software allows. For the deletion the phone contacts Google once more. Players aged 13 to 17 can enter their year of birth again in <b>Settings → More → Age group</b>.</li>
   <li><b>Meta only for players 18 and over.</b> In version 1.2.1 and older, Meta's SDK runs for every age while <b>Share usage data</b> is on, but uses the advertising ID only for adults who allowed it.</li>
   <li><b>The Personalised ads switch, your code for deleting data, and changing the age group</b> in Settings.</li>
@@ -60,7 +61,7 @@
 </ul>
 <p>We recommend updating the game to the newest version.</p>
 <h2>1. Game statistics and crash reports (Google Firebase)</h2>
-<p>If <b>Share usage data</b> is on (it is on by default), the game sends <b>Google Firebase</b> a few anonymous events and crash reports, so we can fix bugs and balance the game:</p>
+<p>If <b>Share usage data</b> is on (it is on by default; in the EU / EEA, UK and Switzerland only after you agree), the game sends <b>Google Firebase</b> a few anonymous events and crash reports, so we can fix bugs and balance the game:</p>
 <ul>
   <li>that the tutorial was finished;</li>
   <li>that a run ended: a distance range (for example "500–999 m") and which village;</li>
@@ -151,6 +152,7 @@
 <ul>
   <li><b>जानकारी उम्र के सवाल के बाद ही जाती है।</b> वर्ज़न 1.2.1 और उससे पुराने में Google और Unity की अपनी सेवाएँ (खेल की जानकारी, क्रैश रिपोर्ट और तकनीकी जानकारी, जैसे फ़ोन का मॉडल और इंस्टॉल की ID) खेल खुलते ही, उम्र के सवाल से पहले, शुरू हो जाती हैं। इन वर्ज़न में Unity वाला हिस्सा <b>खेल की जानकारी भेजो</b> बंद करने से भी नहीं रुकता। 1.2.2 से Unity वाला हिस्सा बंद है।</li>
   <li><b>13 से कम उम्र में या सवाल छोड़ने पर कोई जानकारी नहीं।</b> इन खिलाड़ियों के लिए वर्ज़न 1.2.2 न Google Firebase शुरू करता है, न विज्ञापन सेवाएँ, न Meta, और फ़ोन में रुकी हुई बातें मिटा देता है। सिर्फ़ हमारी सेटिंग फ़ाइल (भाग 11) और फ़ोन के अपने स्टोर से संपर्क होता है।</li>
+  <li><b>यूरोपीय संघ / EEA, ब्रिटेन और स्विट्ज़रलैंड (वर्ज़न 1.2.2 से)।</b> यहाँ 18 से कम उम्र में या उम्र का सवाल छोड़ने पर कोई जानकारी नहीं ली जाती। अगर आप 18 या उससे बड़े हैं, तो उम्र के सवाल के ठीक बाद खेल पूछता है: "क्या हम खेल के आँकड़े ले सकते हैं?" सिर्फ़ <b>हाँ, ठीक है</b> दबाने पर आँकड़े और क्रैश रिपोर्ट Google Firebase को जाते हैं (भाग 1); इसका क़ानूनी आधार आपकी सहमति है। खेल दोनों तरह से पूरा चलता है। आप अपना जवाब कभी भी <b>सेटिंग → आसानी → खेल की जानकारी भेजो</b> में बदल सकते हैं; बंद करते ही जानकारी लेना रुक जाता है और फ़ोन की Firebase ID मिटा दी जाती हैं। इस इलाके में न विज्ञापन हैं, न Meta का SDK, और iPhone पर ट्रैकिंग का सवाल भी नहीं आता। इलाका जानने के लिए खेल सिर्फ़ फ़ोन में पहले से मौजूद सेटिंग देखता है (स्टोर का देश, क्षेत्र, टाइम ज़ोन); वह आपकी जगह नहीं खोजता और इसके लिए कुछ नहीं भेजता। आपका जवाब, उसकी तारीख़ और सवाल का वर्ज़न सिर्फ़ आपके फ़ोन में खेल की सेटिंग में रहते हैं।</li>
   <li><b>पुराने वर्ज़न से अपडेट करने पर।</b> वर्ज़न 1.2.1 और उससे पुराने सिर्फ़ "18 से कम" और "18 और ऊपर" जानते थे, और छोड़ा हुआ सवाल भी "18 से कम" लिखते थे। इनमें फ़र्क़ नहीं किया जा सकता, इसलिए 1.2.2 इन सबको "उम्र नहीं दी" मानता है: जानकारी लेना बंद करता है और Firebase की इंस्टॉल ID, उसकी एनालिटिक्स ID और न भेजी गई क्रैश रिपोर्ट मिटाता है, जहाँ तक Google का सॉफ़्टवेयर करने देता है। मिटाने के लिए फ़ोन एक बार और Google से संपर्क करता है। 13 से 17 साल के खिलाड़ी <b>सेटिंग → और → आयु</b> में जन्म का साल फिर से डाल सकते हैं।</li>
   <li><b>Meta सिर्फ़ 18 और उससे बड़ों के लिए।</b> वर्ज़न 1.2.1 और उससे पुराने में <b>खेल की जानकारी भेजो</b> चालू होने पर Meta का SDK हर उम्र के लिए चलता है, पर विज्ञापन ID सिर्फ़ उन बड़ों की इस्तेमाल करता है जिन्होंने अनुमति दी हो।</li>
   <li>सेटिंग में <b>पसंद के विज्ञापन</b> का बटन, <b>जानकारी मिटवाने का आपका कोड</b>, और <b>उम्र का समूह बदलना</b>।</li>
@@ -158,7 +160,7 @@
 </ul>
 <p>हमारी सलाह है कि खेल को नए वर्ज़न पर अपडेट कर लें।</p>
 <h2>1. खेल की जानकारी और क्रैश रिपोर्ट (Google Firebase)</h2>
-<p>अगर <b>खेल की जानकारी भेजो</b> चालू है (शुरू से चालू रहता है), तो खेल <b>Google Firebase</b> को बिना नाम की कुछ बातें और क्रैश रिपोर्ट भेजता है, ताकि हम गड़बड़ियाँ ठीक कर सकें और खेल को संतुलित रख सकें:</p>
+<p>अगर <b>खेल की जानकारी भेजो</b> चालू है (शुरू से चालू रहता है; यूरोपीय संघ / EEA, ब्रिटेन और स्विट्ज़रलैंड में सिर्फ़ आपकी सहमति के बाद), तो खेल <b>Google Firebase</b> को बिना नाम की कुछ बातें और क्रैश रिपोर्ट भेजता है, ताकि हम गड़बड़ियाँ ठीक कर सकें और खेल को संतुलित रख सकें:</p>
 <ul>
   <li>सीखने वाला हिस्सा पूरा हुआ;</li>
   <li>एक दौड़ ख़त्म हुई: दूरी का दायरा (जैसे "500–999 मीटर") और कौन-सा गाँव;</li>
