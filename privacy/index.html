@@ -44,6 +44,7 @@
   <li>You can switch off game statistics at any time: <b>Settings → आसानी / Access → Share usage data</b>.</li>
   <li>Videos are always optional. Purchases go through Google Play or the App Store, and a grown-up check comes first.</li>
   <li>Two mini-games can listen to you blowing or humming. That is your choice, the sound never leaves your phone, and you can play both by tapping instead.</li>
+  <li><b>From version 1.2.2:</b> <b>Under 13, or if you skip the age question, the game collects nothing:</b> no statistics, no crash reports, no ads, no Meta.</li>
   <li><b>From version 1.2.2:</b> Under 18, ads are never personalised and the advertising ID is never used. Meta's SDK runs only for players 18 and over. Adults can turn off <b>Personalised ads</b> in Settings.</li>
   <li><b>From version 1.2.2:</b> The game shows a random code in <b>Settings → More → Privacy</b>. Email it to us to have the data from your installation deleted.</li>
 </ul>
@@ -51,7 +52,8 @@
 <p>Your version is shown in <b>Settings → More</b>. Everything on this page applies to every version, except the parts marked <b>from version 1.2.2</b>:</p>
 <ul>
   <li><b>Statistics wait for the age question.</b> In version 1.2.1 and older, Google's and Unity's own services (statistics, crash reports and technical data such as the phone model and an installation ID) start as soon as the game opens, before the age question. Unity's part of this does not follow the <b>Share usage data</b> switch in those versions. From 1.2.2 Unity's part is switched off.</li>
-  <li><b>Three age groups.</b> Version 1.2.1 and older only know "under 18" and "18 and over". Ads marked as directed to a child for players under 13 come with 1.2.2.</li>
+  <li><b>No data under 13 or with the age skipped.</b> For these players version 1.2.2 starts neither Google Firebase nor the ad services nor Meta, and deletes events that were waiting on the phone. Only our settings file (section 11) and the phone's own store are contacted.</li>
+  <li><b>If you update from an older version.</b> Version 1.2.1 and older only knew "under 18" and "18 and over", and saved a skipped question as "under 18". Because we can't tell these apart, 1.2.2 treats all of them as "age not given": it stops collecting and deletes Firebase's installation ID, its analytics ID and unsent crash reports, as far as Google's software allows. For the deletion the phone contacts Google once more. Players aged 13 to 17 can enter their year of birth again in <b>Settings → More → Age group</b>.</li>
   <li><b>Meta only for players 18 and over.</b> In version 1.2.1 and older, Meta's SDK runs for every age while <b>Share usage data</b> is on, but uses the advertising ID only for adults who allowed it.</li>
   <li><b>The Personalised ads switch, your code for deleting data, and changing the age group</b> in Settings.</li>
   <li><b>The settings file</b> from our website (section 11).</li>
@@ -67,15 +69,15 @@
   <li>that an optional video was watched, and for which reward;</li>
   <li>that an optional video was offered, or why none was available <b>(from version 1.2.2)</b>.</li>
 </ul>
-<p><b>From version 1.2.2:</b> Nothing is sent before you answer the age question (or skip it); events from those first seconds wait on the phone and are sent only after your answer has set the right privacy settings, or are dropped if you close the game first.</p>
+<p><b>From version 1.2.2:</b> Nothing is sent before you answer the age question. Events from those first seconds wait on the phone. They are sent only if your answer is 13 or over; if you are under 13, skip the question or close the game first, they are deleted. <b>Under 13 or with the age skipped, nothing in this section is sent at all.</b></p>
 <p>Firebase also records, by itself, the first time the game opens, app sessions, and purchases made through Google Play / the App Store. It uses an ID it creates for this installation, and, from version 1.2.2, the game adds its own <b>random installation code</b> (the one shown in Settings → More → Privacy; it is not made from any phone or advertising ID), so that we can find and delete your data when you ask. Never your name. <b>Crash reports</b> contain the error, the phone model, the system version and the game version.</p>
 <p>If you switch <b>Share usage data</b> off, the game stops sending statistics and crash reports, and the choice is remembered. A small log stays on your phone only.</p>
 <h2>2. Optional videos (Unity LevelPlay and Unity Ads)</h2>
 <p>Reward videos play only when <b>you</b> tap "watch a video" for a reward, never in your first games. They come from <b>Unity LevelPlay</b> and its ad network <b>Unity Ads</b>. To show and measure a video, these services receive your phone's IP address (from which an approximate location can be worked out), device and app information, and how the ad was used.</p>
 <ul>
   <li>If you are <b>18 or over</b> and <b>Personalised ads</b> is on (Settings → Access; on unless you switch it off; the switch exists from version 1.2.2), they may also use your device's <b>advertising ID</b>. On iPhone this happens only if you tap <b>Allow</b> when the phone asks about tracking. The game asks once, after you finish your first run, never when the game starts.</li>
-  <li>If you are <b>13 to 17</b>, skipped the age question, or switched <b>Personalised ads</b> off, ads are non-personalised and the advertising ID is not used.</li>
-  <li>If you are <b>under 13</b> <b>(from version 1.2.2)</b>, the same applies and every ad request is also marked as directed to a child (COPPA), so the ad network shows only child-appropriate, non-personalised ads.</li>
+  <li>If you are <b>13 to 17</b>, or switched <b>Personalised ads</b> off, ads are non-personalised and the advertising ID is not used.</li>
+  <li>If you are <b>under 13 or skipped the age question</b> <b>(from version 1.2.2)</b>, there are no videos and the ad services are not started. After a crash you keep everything you collected, free.</li>
 </ul>
 <h2>3. Measuring our own ads (Meta)</h2>
 <p><b>From version 1.2.2</b> the <b>Meta (Facebook) SDK</b> runs <b>only for players 18 and over</b> with <b>Share usage data</b> and <b>Personalised ads</b> on. For anyone under 18 (or who skipped the age question) it is never started. When it runs, it records that the game was installed and opened, that the tutorial and chapters were finished, and purchases made in the game. This tells us whether our ads on Facebook and Instagram work. It uses the advertising ID only if you allowed it (on iPhone: tapped <b>Allow</b>). We send Meta no name, email or text you type.</p>
@@ -118,10 +120,10 @@
 <p>The game is made for players <b>13 and over</b>. It is not designed for children and is not part of Google Play's Families programme. India's Digital Personal Data Protection Act treats everyone under 18 as a child, so the game asks for the year of birth once (you can skip it). It keeps only the age group — "under 13", "13 to 17" or "18 and over" — never the year.</p>
 <ul>
   <li><b>18 and over:</b> personalised ads only if you leave <b>Personalised ads</b> on; Meta's SDK only with it on.</li>
-  <li><b>13 to 17, or skipped:</b> non-personalised ads, no advertising ID, no Meta SDK, no ad personalisation in Firebase.</li>
-  <li><b>Under 13:</b> the same, and ads are also marked as directed to a child (COPPA).</li>
+  <li><b>13 to 17:</b> non-personalised ads, no advertising ID, no Meta SDK, no ad personalisation in Firebase.</li>
+  <li><b>Under 13, or skipped (from version 1.2.2):</b> no data collection at all: no statistics, no crash reports, no ads, no Meta. Purchases still need a grown-up's answer first and go through the store.</li>
 </ul>
-<p><b>From version 1.2.2</b> you can change the age group in <b>Settings → More → Age group</b> by entering the year of birth again. Moving to a younger group works at once; moving to an older group is possible once every 30 days.</p>
+<p><b>From version 1.2.2</b> you can change the age group in <b>Settings → More → Age group</b> by entering the year of birth again. Moving to a younger group works at once; moving to an older group is possible once every 30 days. If the new age is 13 or over, collection starts only from then on. If it is under 13, or you skip the question, everything stops at once; an ad service that is already running asks for nothing more and is gone when the game is next started.</p>
 <h2>11. The settings file from our website <b>(from version 1.2.2)</b></h2>
 <p>Once each time the game starts, after the age question is answered, it downloads a small public file from <b>kulhadgames.com</b>. The file holds switches, limits and dates for the game, for example when a festival sale begins. The game sends <b>no information about you</b> with this request: no ID, no progress, no age group, no cookies. As with any website, the company that hosts our site (GitHub Pages) sees your phone's IP address and which program asked. If the file can't be reached, the game simply plays on.</p>
 <h2>12. Security</h2>
@@ -140,6 +142,7 @@
   <li>खेल की जानकारी भेजना आप कभी भी बंद कर सकते हैं: <b>सेटिंग → आसानी → खेल की जानकारी भेजो</b>।</li>
   <li>वीडियो हमेशा आपकी मर्ज़ी से चलते हैं। ख़रीद Google Play या App Store से होती है, और उससे पहले किसी बड़े का जवाब ज़रूरी है।</li>
   <li>दो छोटे खेल आपकी फूँक या गुनगुनाहट सुन सकते हैं। यह आपकी मर्ज़ी है, आवाज़ आपके फ़ोन से बाहर नहीं जाती, और दोनों खेल टैप करके भी खेले जा सकते हैं।</li>
+  <li><b>वर्ज़न 1.2.2 से:</b> <b>13 से कम उम्र में, या उम्र का सवाल छोड़ने पर, खेल कोई जानकारी नहीं लेता:</b> न खेल की जानकारी, न क्रैश रिपोर्ट, न विज्ञापन, न Meta।</li>
   <li><b>वर्ज़न 1.2.2 से:</b> 18 से छोटे खिलाड़ियों को कभी पसंद के हिसाब से विज्ञापन नहीं दिखते और विज्ञापन ID कभी इस्तेमाल नहीं होती। Meta का SDK सिर्फ़ 18 और उससे बड़े खिलाड़ियों के लिए चलता है। बड़े खिलाड़ी सेटिंग में <b>पसंद के विज्ञापन</b> बंद कर सकते हैं।</li>
   <li><b>वर्ज़न 1.2.2 से:</b> खेल <b>सेटिंग → और → प्राइवेसी</b> में एक बेतरतीब कोड दिखाता है। अपने इंस्टॉल की जानकारी मिटवानी हो तो यह कोड हमें ईमेल करें।</li>
 </ul>
@@ -147,7 +150,8 @@
 <p>आपका वर्ज़न <b>सेटिंग → और</b> में लिखा है। इस पेज की हर बात हर वर्ज़न पर लागू है, सिवाय उन बातों के जिन पर <b>वर्ज़न 1.2.2 से</b> लिखा है:</p>
 <ul>
   <li><b>जानकारी उम्र के सवाल के बाद ही जाती है।</b> वर्ज़न 1.2.1 और उससे पुराने में Google और Unity की अपनी सेवाएँ (खेल की जानकारी, क्रैश रिपोर्ट और तकनीकी जानकारी, जैसे फ़ोन का मॉडल और इंस्टॉल की ID) खेल खुलते ही, उम्र के सवाल से पहले, शुरू हो जाती हैं। इन वर्ज़न में Unity वाला हिस्सा <b>खेल की जानकारी भेजो</b> बंद करने से भी नहीं रुकता। 1.2.2 से Unity वाला हिस्सा बंद है।</li>
-  <li><b>उम्र के तीन समूह।</b> वर्ज़न 1.2.1 और उससे पुराने सिर्फ़ "18 से कम" और "18 और ऊपर" जानते हैं। 13 से छोटे खिलाड़ियों के विज्ञापनों पर बच्चे वाला निशान 1.2.2 से लगता है।</li>
+  <li><b>13 से कम उम्र में या सवाल छोड़ने पर कोई जानकारी नहीं।</b> इन खिलाड़ियों के लिए वर्ज़न 1.2.2 न Google Firebase शुरू करता है, न विज्ञापन सेवाएँ, न Meta, और फ़ोन में रुकी हुई बातें मिटा देता है। सिर्फ़ हमारी सेटिंग फ़ाइल (भाग 11) और फ़ोन के अपने स्टोर से संपर्क होता है।</li>
+  <li><b>पुराने वर्ज़न से अपडेट करने पर।</b> वर्ज़न 1.2.1 और उससे पुराने सिर्फ़ "18 से कम" और "18 और ऊपर" जानते थे, और छोड़ा हुआ सवाल भी "18 से कम" लिखते थे। इनमें फ़र्क़ नहीं किया जा सकता, इसलिए 1.2.2 इन सबको "उम्र नहीं दी" मानता है: जानकारी लेना बंद करता है और Firebase की इंस्टॉल ID, उसकी एनालिटिक्स ID और न भेजी गई क्रैश रिपोर्ट मिटाता है, जहाँ तक Google का सॉफ़्टवेयर करने देता है। मिटाने के लिए फ़ोन एक बार और Google से संपर्क करता है। 13 से 17 साल के खिलाड़ी <b>सेटिंग → और → आयु</b> में जन्म का साल फिर से डाल सकते हैं।</li>
   <li><b>Meta सिर्फ़ 18 और उससे बड़ों के लिए।</b> वर्ज़न 1.2.1 और उससे पुराने में <b>खेल की जानकारी भेजो</b> चालू होने पर Meta का SDK हर उम्र के लिए चलता है, पर विज्ञापन ID सिर्फ़ उन बड़ों की इस्तेमाल करता है जिन्होंने अनुमति दी हो।</li>
   <li>सेटिंग में <b>पसंद के विज्ञापन</b> का बटन, <b>जानकारी मिटवाने का आपका कोड</b>, और <b>उम्र का समूह बदलना</b>।</li>
   <li>हमारी वेबसाइट से आने वाली <b>सेटिंग फ़ाइल</b> (भाग 11)।</li>
@@ -170,8 +174,8 @@
 <p>इनाम वाले वीडियो तभी चलते हैं जब <b>आप ख़ुद</b> इनाम के लिए "वीडियो देखो" दबाते हैं, और शुरुआती खेलों में कभी नहीं। ये <b>Unity LevelPlay</b> और उसके विज्ञापन नेटवर्क <b>Unity Ads</b> से आते हैं। वीडियो दिखाने और गिनने के लिए इन्हें आपके फ़ोन का IP पता (जिससे मोटे तौर पर इलाक़ा पता चल सकता है), फ़ोन और ऐप की जानकारी, और विज्ञापन के साथ क्या हुआ, यह मिलता है।</p>
 <ul>
   <li><b>18 साल या उससे बड़े</b> खिलाड़ियों के लिए, अगर <b>पसंद के विज्ञापन</b> चालू है (सेटिंग → आसानी; जब तक आप बंद न करें, चालू रहता है; यह बटन वर्ज़न 1.2.2 से है), ये फ़ोन की <b>विज्ञापन ID</b> भी इस्तेमाल कर सकते हैं। iPhone पर यह तभी होता है जब फ़ोन के पूछने पर आप <b>अनुमति दें</b> दबाएँ। खेल यह सवाल एक ही बार पूछता है, आपकी पहली दौड़ पूरी होने के बाद; खेल शुरू होते समय कभी नहीं।</li>
-  <li><b>13 से 17 साल</b> के खिलाड़ियों के लिए, उम्र का सवाल छोड़ने पर, या <b>पसंद के विज्ञापन</b> बंद करने पर, विज्ञापन आम (आपकी पसंद के हिसाब से नहीं) होते हैं और विज्ञापन ID इस्तेमाल नहीं होती।</li>
-  <li><b>13 से छोटे</b> खिलाड़ियों के लिए <b>(वर्ज़न 1.2.2 से)</b> भी यही, और हर विज्ञापन माँग पर लिखा जाता है कि यह एक बच्चे के लिए है (COPPA), ताकि विज्ञापन नेटवर्क सिर्फ़ बच्चों के लायक़ आम विज्ञापन दिखाए।</li>
+  <li><b>13 से 17 साल</b> के खिलाड़ियों के लिए, या <b>पसंद के विज्ञापन</b> बंद करने पर, विज्ञापन आम (आपकी पसंद के हिसाब से नहीं) होते हैं और विज्ञापन ID इस्तेमाल नहीं होती।</li>
+  <li><b>13 से कम उम्र में या उम्र का सवाल छोड़ने पर</b> <b>(वर्ज़न 1.2.2 से)</b> कोई वीडियो नहीं होता और विज्ञापन सेवाएँ शुरू ही नहीं होतीं। टक्कर के बाद इकट्ठा किया हुआ सब कुछ मुफ़्त में आपका रहता है।</li>
 </ul>
 <h2>3. हमारे अपने विज्ञापनों की गिनती (Meta)</h2>
 <p><b>वर्ज़न 1.2.2 से</b> <b>Meta (Facebook) SDK</b> <b>सिर्फ़ 18 और उससे बड़े</b> खिलाड़ियों के लिए चलता है, और तभी जब <b>खेल की जानकारी भेजो</b> और <b>पसंद के विज्ञापन</b> चालू हों। 18 से छोटे खिलाड़ियों (या उम्र का सवाल छोड़ने वालों) के लिए यह कभी शुरू नहीं होता। चलने पर यह दर्ज करता है कि खेल इंस्टॉल हुआ और खुला, सीखने वाला हिस्सा और भाग पूरे हुए, और खेल में क्या ख़रीदा गया। इससे हमें पता चलता है कि Facebook और Instagram पर हमारे विज्ञापन काम कर रहे हैं या नहीं। विज्ञापन ID यह तभी इस्तेमाल करता है जब आपने अनुमति दी हो (iPhone पर: <b>अनुमति दें</b> दबाया हो)। हम Meta को आपका नाम, ईमेल या आपका लिखा कुछ भी नहीं भेजते।</p>
@@ -214,10 +218,10 @@
 <p>यह खेल <b>13 साल और उससे बड़े</b> खिलाड़ियों के लिए बना है। यह बच्चों के लिए नहीं बना है और Google Play के Families कार्यक्रम में नहीं है। भारत का डिजिटल पर्सनल डेटा प्रोटेक्शन क़ानून 18 से छोटे हर व्यक्ति को बच्चा मानता है, इसलिए खेल एक बार जन्म का साल पूछता है (आप छोड़ भी सकते हैं)। खेल सिर्फ़ उम्र का समूह याद रखता है — "13 से कम", "13 से 17" या "18 और ऊपर" — साल कभी नहीं।</p>
 <ul>
   <li><b>18 और ऊपर:</b> पसंद के हिसाब से विज्ञापन तभी, जब <b>पसंद के विज्ञापन</b> चालू रहे; Meta का SDK भी तभी।</li>
-  <li><b>13 से 17, या सवाल छोड़ने पर:</b> आम विज्ञापन, विज्ञापन ID नहीं, Meta SDK नहीं, Firebase में विज्ञापन की पसंद नहीं।</li>
-  <li><b>13 से कम:</b> यही सब, और विज्ञापनों पर यह भी लिखा जाता है कि वे एक बच्चे के लिए हैं (COPPA)।</li>
+  <li><b>13 से 17:</b> आम विज्ञापन, विज्ञापन ID नहीं, Meta SDK नहीं, Firebase में विज्ञापन की पसंद नहीं।</li>
+  <li><b>13 से कम, या सवाल छोड़ने पर (वर्ज़न 1.2.2 से):</b> कोई जानकारी नहीं ली जाती: न खेल की जानकारी, न क्रैश रिपोर्ट, न विज्ञापन, न Meta। ख़रीद से पहले अब भी किसी बड़े का जवाब ज़रूरी है, और ख़रीद स्टोर से होती है।</li>
 </ul>
-<p><b>वर्ज़न 1.2.2 से</b> उम्र का समूह <b>सेटिंग → और → आयु</b> में जन्म का साल दोबारा डालकर बदला जा सकता है। छोटे समूह में जाना तुरंत होता है; बड़े समूह में 30 दिन में एक बार।</p>
+<p><b>वर्ज़न 1.2.2 से</b> उम्र का समूह <b>सेटिंग → और → आयु</b> में जन्म का साल दोबारा डालकर बदला जा सकता है। छोटे समूह में जाना तुरंत होता है; बड़े समूह में 30 दिन में एक बार। नई उम्र 13 या ऊपर हो तो जानकारी लेना तभी से शुरू होता है। 13 से कम हो, या सवाल छोड़ा जाए, तो सब कुछ तुरंत बंद हो जाता है; पहले से चल रही विज्ञापन सेवा और कुछ नहीं माँगती और अगली बार खेल खुलने पर शुरू नहीं होती।</p>
 <h2>11. हमारी वेबसाइट की सेटिंग फ़ाइल <b>(वर्ज़न 1.2.2 से)</b></h2>
 <p>हर बार खेल शुरू होने पर, उम्र के सवाल के जवाब के बाद, खेल एक बार <b>kulhadgames.com</b> से एक छोटी सार्वजनिक फ़ाइल लाता है। उसमें खेल के बटन, सीमाएँ और तारीख़ें होती हैं, जैसे त्योहार की सेल कब शुरू होगी। इसके साथ खेल <b>आपके बारे में कुछ नहीं भेजता</b>: न कोई ID, न प्रगति, न उम्र का समूह, न कुकी। हर वेबसाइट की तरह, हमारी साइट चलाने वाली कंपनी (GitHub Pages) को आपके फ़ोन का IP पता और माँगने वाले प्रोग्राम का नाम दिखता है। फ़ाइल न मिले तो भी खेल चलता रहता है।</p>
 <h2>12. सुरक्षा</h2>
