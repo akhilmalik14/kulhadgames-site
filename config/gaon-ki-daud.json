@@ -1,0 +1,16 @@
+{
+  "ad_free_runs": 4,
+  "ad_keepall_free_sessions": 1,
+  "ad_daily_total": 15,
+  "ad_cap_revive": 6,
+  "ad_cap_keep_all": 5,
+  "ad_cap_double": 5,
+  "ad_cap_potli": 1,
+  "kite_sale_start": "2027-01-09T18:30:00Z",
+  "kite_sale_end": "2027-01-25T18:30:00Z",
+  "sankranti_start": "2027-01-09T18:30:00Z",
+  "sankranti_end": "2027-01-17T18:30:00Z",
+  "retention_promise_card": true,
+  "retention_reminder_d3": true,
+  "letter_early_unlock": true
+}
